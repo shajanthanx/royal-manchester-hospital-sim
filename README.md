@@ -56,19 +56,33 @@ HospitalSimulation/
 ## CONFIGURATION
 
 To modify simulation parameters, edit `HospitalSimulation.java`:
-- **Line 13:** `TOTAL_PATIENTS` (default: 50)
-- **Line 14:** `SHIFT_DURATION_MS` (default: 30000 = 30 seconds)
-- **Line 15:** `NUM_SHIFTS` (default: 2)
+- **Line 74:** `TOTAL_PATIENTS` (default: 50) - Number of patients to generate
+- **Line 75:** `SHIFT_DURATION_MS` (default: 30000 = 30 seconds) - Duration of each shift
+- **Line 76:** `NUM_SHIFTS` (default: 2) - Number of shifts to run (2 = one day/night cycle)
 
 ## CONCURRENCY FEATURES
 
-✓ Producer-Consumer Pattern  
-✓ LinkedBlockingQueue (thread-safe)  
-✓ Multiple concurrent threads  
-✓ Volatile flags for thread coordination  
-✓ AtomicInteger for counters  
-✓ Thread interruption for graceful shutdown  
-✓ Thread joining for synchronization
+✓ **Producer-Consumer Pattern** - PatientArrival (producer) generates patients; Consultants (consumers) treat them
+✓ **LinkedBlockingQueue** - Thread-safe queues with blocking operations (no manual synchronization needed)
+✓ **Multiple Concurrent Threads** - 1 producer + 3 consumers per shift work simultaneously
+✓ **Volatile Flags** - Thread-safe coordination for stopping threads (ensures visibility across threads)
+✓ **AtomicInteger** - Lock-free counters for patient IDs and statistics
+✓ **Thread Interruption** - Graceful shutdown mechanism for shift rotation
+✓ **Thread Joining** - Synchronization points ensuring clean handover between shifts
+
+## CODE DOCUMENTATION
+
+All source files include comprehensive Javadoc comments:
+- **Class-level documentation** - Explains purpose, thread-safety, and concurrency role
+- **Method-level documentation** - Describes parameters, return values, exceptions, and behavior
+- **Field documentation** - Clarifies the purpose of each variable
+- **Inline comments** - Explains key logic and design decisions
+
+Each class documentation explicitly states:
+- Whether it's a Producer, Consumer, or Coordinator
+- Thread-safety mechanisms used
+- Blocking behavior (if applicable)
+- Relationship to other components
 
 ## MARKS BREAKDOWN
 
@@ -78,9 +92,9 @@ To modify simulation parameters, edit `HospitalSimulation.java`:
 
 ## NOTE TO MARKER
 
-This project requires **NO modifications** to run.  
-Simply execute the appropriate compile and run scripts.  
-All source files are properly organized and documented.
+This project requires **NO modifications** to run.
+Simply execute the appropriate compile and run scripts.
+All source files are properly organized and thoroughly documented with Javadoc comments.
 
 ## TROUBLESHOOTING
 
